@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Screenshot Annotator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #2a2a2a;
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #1a1a1a;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .toolbar button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #444;
+      color: white;
+      font-size: 14px;
+    }
+    .toolbar button:hover { background: #555; }
+    .toolbar button.active { background: #0060df; }
+    .toolbar input[type="color"] {
+      width: 40px;
+      height: 32px;
+      border: none;
+      cursor: pointer;
+    }
+    .toolbar input[type="range"] {
+      width: 80px;
+    }
+    .toolbar label {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    #copyBtn {
+      background: #30b060 !important;
+      margin-left: auto;
+    }
+    #copyBtn:hover { background: #28a050 !important; }
+    .canvas-container {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    #canvas {
+      cursor: crosshair;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    #textInput {
+      position: fixed;
+      display: none;
+      border: 2px solid #0060df;
+      padding: 4px 8px;
+      font-size: 16px;
+      background: white;
+      color: black;
+      outline: none;
+      min-width: 100px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="freehand" class="active">✏️ Freehand</button>
+    <button id="box">⬜ Box</button>
+    <button id="arrow">➡️ Arrow</button>
+    <button id="text">T Text</button>
+    <label>
+      Color: <input type="color" id="color" value="#ff0000">
+    </label>
+    <label>
+      Size: <input type="range" id="size" min="1" max="20" value="3">
+    </label>
+    <button id="undo">↩️ Undo</button>
+    <button id="copyBtn">📋 Copy to Clipboard</button>
+  </div>
+  <div class="canvas-container">
+    <canvas id="canvas"></canvas>
+  </div>
+  <input type="text" id="textInput" placeholder="Type text...">
+  <script src="editor.js"></script>
+</body>
+</html>
